@@ -60,7 +60,7 @@ resource "azurerm_subnet" "subnet1" {
 resource "azurerm_public_ip" "publicip" {
   name                = "azure-vm-publicip"
   allocation_method   = "Static"
-  location            = "azurerm_resource_group.rg1.location"
+  location            = azurerm_resource_group.rg1.location
   resource_group_name = azurerm_resource_group.rg1.name
   sku = "Standard"
 }
@@ -69,7 +69,7 @@ resource "azurerm_public_ip" "publicip" {
 # =====================================================
 resource "azurerm_network_security_group" "nsg" {
   name                = "azure-vm-nsg"
-  location            = "azurerm_resource_group.rg1.location"
+  location            = azurerm_resource_group.rg1.location
   resource_group_name = azurerm_resource_group.rg1.name
   security_rule {
     name = "Allow-SSH"
