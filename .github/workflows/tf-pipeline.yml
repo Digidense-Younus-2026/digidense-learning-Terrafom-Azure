@@ -32,8 +32,39 @@ jobs:
       - name: Terraform init
         run: terraform init
 
-      - name: Terraform plan
-        run: terraform plan -out=tfplan
+      - name: Terraform plan - Debug
+        run: |
+          echo "========== STEP 1: CURRENT DIRECTORY =========="
+          pwd
+
+          echo "========== STEP 2: CURRENT GIT BRANCH =========="
+          git branch --show-current
+
+          echo "========== STEP 3: LATEST COMMIT =========="
+          git log -1 --oneline
+
+          echo "========== STEP 4: TERRAFORM FILES =========="
+          ls -la
+          find . -name "*.tf" -type f
+
+          echo "========== STEP 5: GIT CHANGES =========="
+          git status
+          git diff HEAD~1 HEAD --stat
+
+          echo "========== STEP 6: TERRAFORM VERSION =========="
+          terraform version
+
+          echo "========== STEP 7: TERRAFORM WORKSPACE =========="
+          terraform workspace show
+
+          echo "========== STEP 8: TERRAFORM VALIDATION =========="
+          terraform validate
+
+          echo "========== STEP 9: TERRAFORM PLAN =========="
+          terraform plan -refresh=true -out=tfplan
+
+          echo "========== STEP 10: PLAN SUMMARY =========="
+          terraform show tfplan
 
       - name: Terraform apply
         run: terraform apply -auto-approve tfplan
