@@ -57,10 +57,10 @@ resource "azurerm_subnet" "subnet1" {
 # =====================================================
 # 4. Public IP Address
 # =====================================================
-resource "azurerm_public_ip" "public_ip" {
-  name                = "Azure-vm-public-ip"
+resource "azurerm_public_ip" "publicip" {
+  name                = "azure-vm-publicip"
   allocation_method   = "Static"
-  location            = "azurerm_resource_group.rg1.location"
+  location            = azurerm_resource_group.rg1.location
   resource_group_name = azurerm_resource_group.rg1.name
   sku = "Standard"
 }
@@ -69,7 +69,7 @@ resource "azurerm_public_ip" "public_ip" {
 # =====================================================
 resource "azurerm_network_security_group" "nsg" {
   name                = "azure-vm-nsg"
-  location            = "azurerm_resource_group.rg1.location"
+  location            = azurerm_resource_group.rg1.location
   resource_group_name = azurerm_resource_group.rg1.name
   security_rule {
     name = "Allow-SSH"
@@ -96,7 +96,7 @@ resource "azurerm_network_interface" "nic" {
     name                          = "internal"
     subnet_id = azurerm_subnet.subnet1.id
     private_ip_address_allocation = "Dynamic"
-    public_ip_address_id = azurerm_public_ip.public_ip.id
+    public_ip_address_id = azurerm_public_ip.publicip.id
 
   }
 }
