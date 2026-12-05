@@ -1,5 +1,5 @@
 module "base_infra" {
   source = "../modules"
-  rgname = var.devrgname
+  rgname = var.dev1rgname
   tags = var.tags
 }
