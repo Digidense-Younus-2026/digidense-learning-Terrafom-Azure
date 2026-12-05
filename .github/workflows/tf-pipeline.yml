@@ -47,24 +47,33 @@ jobs:
           ls -la
           find . -name "*.tf" -type f
 
-          echo "========== STEP 5: GIT CHANGES =========="
-          git status
-          git diff HEAD~1 HEAD --stat
-
-          echo "========== STEP 6: TERRAFORM VERSION =========="
-          terraform version
-
-          echo "========== STEP 7: TERRAFORM WORKSPACE =========="
-          terraform workspace show
-
-          echo "========== STEP 8: TERRAFORM VALIDATION =========="
-          terraform validate
-
-          echo "========== STEP 9: TERRAFORM PLAN =========="
-          terraform plan -refresh=true -out=tfplan
-
-          echo "========== STEP 10: PLAN SUMMARY =========="
-          terraform show tfplan
-
+           echo "========== STEP 5: GIT CHANGES =========="
+           git status
+          
+           echo "========== CURRENT COMMIT =========="
+           git rev-parse HEAD
+          
+           echo "========== COMMIT DETAILS =========="
+           git show --stat --oneline HEAD
+          
+           echo "========== TRACKED FILE CHANGES =========="
+           git diff --stat
+          
+           echo "========== TERRAFORM LOCK FILE =========="
+           git diff -- .terraform.lock.hcl
+           echo "========== STEP 6: TERRAFORM VERSION =========="
+           terraform version
+          
+           echo "========== STEP 7: TERRAFORM WORKSPACE =========="
+           terraform workspace show
+          
+           echo "========== STEP 8: TERRAFORM VALIDATION =========="
+           terraform validate
+          
+           echo "========== STEP 9: TERRAFORM PLAN =========="
+           terraform plan -refresh=true -out=tfplan
+          
+           echo "========== STEP 10: PLAN SUMMARY =========="
+           terraform show tfplan
       - name: Terraform apply
         run: terraform apply -auto-approve tfplan
