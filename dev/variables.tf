@@ -1,4 +1,4 @@
-variable "devrgname" {
+variable "dev1rgname" {
   type = string
 }
 
