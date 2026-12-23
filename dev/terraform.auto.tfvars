@@ -5,3 +5,5 @@ tags = {
   Billing    = "Project"
   Budget     = 100
 }
+devadd_space = ["10.0.0.0/16"]
+devvnet_name = "azure-vm-net"

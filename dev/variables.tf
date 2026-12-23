@@ -1,7 +1,6 @@
 variable "devrgname" {
   type = string
 }
-
 variable "tags" {
   type = object({
     Env        = string
@@ -11,3 +10,10 @@ variable "tags" {
   })
   description = "This is the standard tags"
 }
+variable "devadd_space" {
+  type = list(string)
+}
+variable "devvnet_name" {
+  type = string
+}
+
