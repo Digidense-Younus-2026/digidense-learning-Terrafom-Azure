@@ -19,3 +19,14 @@ variable "tags" {
     Budget = 100
   }
 }
+variable "add_space" {
+  type = list(string)
+  description = "This variable is used to declare the vnet IP address"
+  default = ["10.0.0.0/16"]
+}
+
+variable "vnet_name" {
+  type = string
+  description = "This variable is used to declare the vnet name"
+  default = "azure-vm-net"
+}
