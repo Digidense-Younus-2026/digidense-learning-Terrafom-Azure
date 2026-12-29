@@ -16,4 +16,24 @@ variable "devadd_space" {
 variable "devvnet_name" {
   type = string
 }
+variable "devsubnet1_name" {
+  type = string
+}
+variable "devadd_prefix" {
+  type = list(string)
+}
+variable "devpubip_name" {
+  type = string
+}
+variable "devnsg_name" {
+  type = string
+}
+variable "devnic_name" {
+  type = string
+}
+variable "devvm_name" {
+  type = string
+}
+
+
 
