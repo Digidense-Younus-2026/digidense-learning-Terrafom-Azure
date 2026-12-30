@@ -9,6 +9,7 @@ resource "azurerm_linux_virtual_machine" "mainvm" {
   resource_group_name = var.rgname
   location            = var.location
   admin_username      = var.admin_username
+  admin_password      = "P@$$w0rd1234!"
   size                = var.vm_size
   # Network Interface Association
   network_interface_ids = [
@@ -16,13 +17,13 @@ resource "azurerm_linux_virtual_machine" "mainvm" {
   ]
 
   # Disable Password Authentication
-  disable_password_authentication = true
+  disable_password_authentication = false
 
-  # SSH Public Key Authentication
-  admin_ssh_key {
-    username   = var.admin_username
-    public_key = file("C:/Users/HP/.ssh/id_ed25519.pub")
-  }
+  # # SSH Public Key Authentication
+  # admin_ssh_key {
+  #   username   = var.admin_username
+  #   public_key = file("C:/Users/HP/.ssh/id_ed25519.pub")
+  # }
 
   # Operating System Disk
   os_disk {
